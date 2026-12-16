@@ -185,8 +185,12 @@ body.preset-current header #newBtn,body.preset-current header #saveBtn,body.pres
 @media screen and (max-width:999px){
  #docMain.on-workspace-tab .workspace-picker>.row{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))!important;gap:12px!important}
 }
-</style><style>.soc-table th{background:transparent!important;color:#000!important}.soc-table td.soc-description{white-space:pre-wrap;line-height:1.55;min-height:30mm}.soc-table td.soc-amount{vertical-align:middle;text-align:right}.soc-table td.soc-item{vertical-align:top}.editTable .soc-description{width:100%;min-width:240px;resize:vertical;white-space:pre-wrap;line-height:1.5;font:inherit;border:0;background:transparent;padding:6px}.paper mark{background:#fff176;color:inherit;print-color-adjust:exact;-webkit-print-color-adjust:exact}.paper strong{font-weight:700}</style><style id="platinumPresetDisabled20261110">#presetLibrary,#presetWorkspace,#workspaceFamilyChoice,#workspacePresetChoice,[data-library-kind="preset"],[data-open-preset],[data-open-po-preset],[data-open-do-preset],[data-open-return-preset],[data-open-invoice-preset],[data-open-preset-copy],#presetTemplateConfigurator{display:none!important}</style></head>
+</style><style>.soc-table th{background:transparent!important;color:#000!important}.soc-table td.soc-description{white-space:pre-wrap;line-height:1.55;min-height:30mm}.soc-table td.soc-amount{vertical-align:middle;text-align:right}.soc-table td.soc-item{vertical-align:top}.editTable .soc-description{width:100%;min-width:240px;resize:vertical;white-space:pre-wrap;line-height:1.5;font:inherit;border:0;background:transparent;padding:6px}.paper mark{background:#fff176;color:inherit;print-color-adjust:exact;-webkit-print-color-adjust:exact}.paper strong{font-weight:700}</style><style id="platinumPresetDisabled20261110">#presetLibrary,#presetWorkspace,#workspaceFamilyChoice,#workspacePresetChoice,[data-library-kind="preset"],[data-open-preset],[data-open-po-preset],[data-open-do-preset],[data-open-return-preset],[data-open-invoice-preset],[data-open-preset-copy],#presetTemplateConfigurator{display:none!important}</style><style>:is(#unsavedDialog,#existingDocumentDialog){width:min(440px,calc(100% - 32px));padding:22px;border:1px solid #dbe3ea;border-radius:14px;color:#111827;background:#fff;box-shadow:0 12px 48px #0003}:is(#unsavedDialog,#existingDocumentDialog)::backdrop{background:#0f172a80}:is(#unsavedDialog,#existingDocumentDialog) h2{font-size:19px;margin:0 0 10px}:is(#unsavedDialog,#existingDocumentDialog) p{font-size:14px;line-height:1.5;color:#475569;margin:0 0 18px}:is(#unsavedDialog,#existingDocumentDialog) .dialog-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}:is(#unsavedDialog,#existingDocumentDialog) button{padding:10px 14px}:is(#unsavedDialog,#existingDocumentDialog) .danger{color:#b91c1c;background:#fff;border-color:#fecaca}
+@media(max-width:480px){:is(#unsavedDialog,#existingDocumentDialog) .dialog-actions{display:grid;grid-template-columns:1fr}:is(#unsavedDialog,#existingDocumentDialog) button{width:100%}}
+</style></head>
 <body>
+<dialog id="unsavedDialog" aria-labelledby="unsavedHeading" aria-describedby="unsavedMessage"><h2 id="unsavedHeading">Unsaved changes</h2><p id="unsavedMessage">Your current document has unsaved changes. Save your document online before continuing, discard the changes, or cancel to keep editing.</p><form method="dialog" class="dialog-actions"><button value="cancel" autofocus>Cancel</button><button value="discard" class="danger">Discard changes</button><button value="save" class="primary">Save Online</button></form></dialog>
+<dialog id="existingDocumentDialog" aria-labelledby="existingDocumentHeading" aria-describedby="existingDocumentMessage"><h2 id="existingDocumentHeading">Document already exists</h2><p id="existingDocumentMessage"></p><form method="dialog" class="dialog-actions"><button value="cancel" autofocus>Cancel</button><button value="new">Save as New</button><button value="overwrite" class="primary">Overwrite</button></form></dialog>
 <div id="authGate" role="dialog" aria-modal="true" aria-label="DocSystem sign in"><div id="authCard"><h2>DocSystem</h2><p id="authMessage" aria-live="polite">Checking sign-in...</p><form id="authForm"><label>Email<input id="loginEmail" type="email" autocomplete="username" required></label><label>Password<input id="loginPassword" type="password" autocomplete="current-password" required></label><button id="authSubmit" type="submit" class="primary">Sign in</button></form><div class="auth-or">OR</div><button id="authGoogle" type="button"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6C44.4 38.03 46.98 31.89 46.98 24.55z"/><path fill="#FBBC05" d="M10.53 28.59A14.3 14.3 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.2A23.9 23.9 0 0 0 0 24c0 3.87.93 7.52 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.8l-7.73-6c-2.15 1.45-4.92 2.3-8.17 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.97 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Continue with Google</button></div></div>
 <header><div><h1>DocSystem</h1><div class="sub">Flexible business document generator</div></div><div class="actions"><span id="authAccount" hidden></span><button id="authLogout" type="button">Sign out</button></div></header>
 <nav class="tabs" aria-label="Main navigation"><button class="tab active" data-tab="create">Workspace</button><button class="tab" data-tab="documents">Documents</button><button class="tab" data-tab="library">Templates</button><button id="settingsNavTab" class="tab cloud-admin-only" data-tab="settings">Settings</button></nav>
@@ -512,12 +516,30 @@ let cleanDocSnapshot=null;
 function documentSnapshot(){return JSON.stringify(doc)}
 function markDocumentSaved(){cleanDocSnapshot=documentSnapshot()}
 function hasUnsavedDocument(){return cleanDocSnapshot!==null&&documentSnapshot()!==cleanDocSnapshot}
+function documentChoice(id){
+ const dialog=document.getElementById(id);
+ if(dialog.open)return Promise.resolve('cancel');
+ return new Promise(resolve=>{
+  dialog.returnValue='cancel';
+  dialog.addEventListener('close',()=>resolve(dialog.returnValue),{once:true});
+  dialog.showModal();
+ });
+}
+let documentChangePending=false;
 async function confirmDocumentChange(){
+ if(documentChangePending)return false;
  if(!hasUnsavedDocument())return true;
- const choice=prompt('Unsaved changes. Type S to Save Online, D to Discard changes, or C to Cancel.','S');
- if(choice===null||choice.trim().toUpperCase()==='C')return false;
- if(choice.trim().toUpperCase()==='S')return (await window.DocSystemCloud?.saveDocument())===true;
- return choice.trim().toUpperCase()==='D';
+ documentChangePending=true;
+ try{
+  const choice=await documentChoice('unsavedDialog');
+  if(choice==='save')return (await window.DocSystemCloud?.saveDocument())===true;
+  return choice==='discard';
+ }catch(error){alert('Unable to save the document: '+error.message);return false}
+ finally{documentChangePending=false}
+}
+function confirmExistingDocument(number){
+ document.getElementById('existingDocumentMessage').textContent='Document '+number+' already exists. Overwrite the existing document, save it under a new reference, or cancel.';
+ return documentChoice('existingDocumentDialog');
 }
 window.addEventListener('beforeunload',event=>{if(hasUnsavedDocument()){event.preventDefault();event.returnValue=''}});
 function newDoc(type){
@@ -1178,15 +1200,15 @@ if(e.target.dataset.del!==undefined){doc.items.splice(+e.target.dataset.del,1);i
 
 
 
-if(e.target.id==='createBusiness'){setupBusiness();return;}
- if(e.target.id==='deleteProfile'){void clearBusiness();return;}
+if(e.target.id==='createBusiness'){if(await confirmDocumentChange())setupBusiness();return;}
+ if(e.target.id==='deleteProfile'){if(await confirmDocumentChange())void clearBusiness();return;}
  if(e.target.id==='addCompanyField'){profile().company.fields.push({label:'New Field',value:'',place:'header',layout:'half'});refresh()}
 if(e.target.dataset.cfup!==undefined){let i=+e.target.dataset.cfup,a=profile().company.fields;if(i>0){[a[i-1],a[i]]=[a[i],a[i-1]];refresh()}}
 if(e.target.dataset.cfdown!==undefined){let i=+e.target.dataset.cfdown,a=profile().company.fields;if(i<a.length-1){[a[i],a[i+1]]=[a[i+1],a[i]];refresh()}}
 if(e.target.dataset.delcf!==undefined){profile().company.fields.splice(+e.target.dataset.delcf,1);refresh()}
 if(e.target.id==='removeLogo'){profile().company.logo='';refresh()}
 if(e.target.id==='exportSettings')download('docfac-settings.json',{kind:'DocFacSettings',settings});
-if(e.target.id==='resetBtn'&&confirm('Reset DocFac settings?')){settings=migrateSettings(clone(defaults));normalizeProfiles();saveSettings();newDoc('Delivery Order');refresh()}
+if(e.target.id==='resetBtn'&&(await confirmDocumentChange())&&confirm('Reset DocFac settings?')){settings=migrateSettings(clone(defaults));normalizeProfiles();saveSettings();newDoc('Delivery Order');refresh()}
 });
 document.addEventListener('input',e=>{
  if(e.target.dataset.presetHeaderField){presetHeaderConfig()[e.target.dataset.presetHeaderField]=e.target.value;saveSettings();return}
@@ -1267,7 +1289,7 @@ if(e.target.id==='businessProfile'&&activeWorkspacePreset()){syncPresetBusiness(
   if(!window.DocSystemCloud?.settingsChanged)throw Error('Not connected to Firebase. Sign in before uploading a logo.');
  }catch(error){if(status)status.textContent='Logo not saved: '+error.message;alert('Logo upload failed: '+error.message)}
  finally{input.disabled=false;input.value=''}
-}if(e.target.dataset.cfplace!==undefined){profile().company.fields[+e.target.dataset.cfplace].place=e.target.value;refresh()}if(e.target.dataset.cflayout!==undefined){profile().company.fields[+e.target.dataset.cflayout].layout=e.target.value;saveSettings();renderPreview()}if(e.target.dataset.adjop!==undefined){tpl().adjustments[+e.target.dataset.adjop].operation=e.target.value;saveSettings();renderPreview()}if(e.target.dataset.adjmode!==undefined){tpl().adjustments[+e.target.dataset.adjmode].mode=e.target.value;saveSettings();renderPreview()}if(e.target.id==='subtotalOn'){tpl().subtotal=subtotalOn.checked;saveSettings();renderPreview()}if(['sig1On','sig2On','sig3On'].includes(e.target.id)){documentSignatures().sigEnabled=[sig1On.checked,sig2On.checked,sig3On.checked];renderPreview()}if(e.target.id==='openFile'&&e.target.files[0]){let r=new FileReader();r.onload=()=>{try{let p=JSON.parse(r.result);if(!p.doc)throw 0;
+}if(e.target.dataset.cfplace!==undefined){profile().company.fields[+e.target.dataset.cfplace].place=e.target.value;refresh()}if(e.target.dataset.cflayout!==undefined){profile().company.fields[+e.target.dataset.cflayout].layout=e.target.value;saveSettings();renderPreview()}if(e.target.dataset.adjop!==undefined){tpl().adjustments[+e.target.dataset.adjop].operation=e.target.value;saveSettings();renderPreview()}if(e.target.dataset.adjmode!==undefined){tpl().adjustments[+e.target.dataset.adjmode].mode=e.target.value;saveSettings();renderPreview()}if(e.target.id==='subtotalOn'){tpl().subtotal=subtotalOn.checked;saveSettings();renderPreview()}if(['sig1On','sig2On','sig3On'].includes(e.target.id)){documentSignatures().sigEnabled=[sig1On.checked,sig2On.checked,sig3On.checked];renderPreview()}if(e.target.id==='openFile'&&e.target.files[0]){const file=e.target.files[0];e.target.value='';if(!(await confirmDocumentChange()))return;let r=new FileReader();r.onload=()=>{try{let p=JSON.parse(r.result);if(!p.doc)throw 0;
   let target=p.profileId&&settings.profiles.find(x=>x.id===p.profileId);
   if(!target&&p.company)target=settings.profiles.find(x=>profileLabel(x)===p.company.name);
   if(!target&&p.company){target={id:nextProfileId(),company:clone(p.company),fonts:clone(defaults.fonts),templates:clone(defaults.templates)};settings.profiles.push(target)}
@@ -1275,8 +1297,8 @@ if(e.target.id==='businessProfile'&&activeWorkspacePreset()){syncPresetBusiness(
   if(p.company)profile().company=clone(p.company);
   if(p.template){normalizeTemplateFields(p.template,p.doc.fieldValues);profile().templates[p.doc.type]=clone(p.template)}
   doc=p.doc;if(!doc.footerConfig&&p.company){documentFooter().text=p.company.footer||'';if(documentFooter().text.trim()&&!documentFooter().layout.panels.some(v=>panelText(v).trim()))documentFooter().layout={columns:1,panels:[{align:'center',text:'{footerText}'}]};}if(doc.type==='Statement of Claim'&&p.template?.columns?.some(c=>c[0]==='amount'&&c[2]==='formula')){for(const r of doc.items||[]){if(r.amount==null||r.amount==='')r.amount=String(currencyNumber(r.qty)*currencyNumber(r.unit_price))}}window.DocSystemCloud?.changedDocument();normalizeProfiles();refresh()
-}catch{alert('Invalid DocFac document file.')}};r.readAsText(e.target.files[0])}
-if(e.target.id==='importSettings'&&e.target.files[0]){let r=new FileReader();r.onload=()=>{try{let p=JSON.parse(r.result);if(!p.settings)throw 0;settings=migrateSettings(p.settings);normalizeProfiles();saveSettings();newDoc(Object.keys(profile().templates)[0]);refresh()}catch{alert('Invalid settings file.')}};r.readAsText(e.target.files[0])}});
+}catch{alert('Invalid DocFac document file.')}};r.readAsText(file)}
+if(e.target.id==='importSettings'&&e.target.files[0]){const file=e.target.files[0];e.target.value='';if(!(await confirmDocumentChange()))return;let r=new FileReader();r.onload=()=>{try{let p=JSON.parse(r.result);if(!p.settings)throw 0;settings=migrateSettings(p.settings);normalizeProfiles();saveSettings();newDoc(Object.keys(profile().templates)[0]);refresh()}catch{alert('Invalid settings file.')}};r.readAsText(file)}});
 let dragFrom=null;
 document.addEventListener('dragstart',e=>{const row=e.target.closest('.dragcol');if(!row)return;dragFrom=Number(row.dataset.colindex);row.classList.add('dragging');e.dataTransfer.effectAllowed='move'});
 document.addEventListener('dragend',e=>{const row=e.target.closest('.dragcol');if(row)row.classList.remove('dragging');dragFrom=null});
@@ -1328,6 +1350,7 @@ window.DocSystemBridge={
  setSettings:s=>{settings=migrateSettings(clone(s));normalizeProfiles();newDoc(Object.keys(profile().templates)[0]);refresh();window.DocSystemCloud?.loadDocs()},
  markDocumentSaved,
  confirmDocumentChange,
+ confirmExistingDocument,
  setSavedDocumentNumber:number=>{doc.fieldValues.docno=number;renderCreate();renderPreview()},
  getDocument:()=>({kind:'DocFacDocument',profileId:settings.activeProfileId,profileName:profileLabel(profile()),doc:clone(doc),company:clone(profile().company),template:clone(tpl())}),
  setDocument:p=>{
