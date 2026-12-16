@@ -117,10 +117,9 @@ export async function saveDocument(){
       existingRecord=duplicate.data();
     }
     if(existingRecord){
-      const choice=prompt('Document '+(existingRecord.number||num)+' already exists. Type O to Overwrite, N to Save as New, or C to Cancel.','O');
-      if(choice===null||choice.trim().toUpperCase()==='C')return false;
-      const action=choice.trim().toUpperCase();
-      if(action==='N'){
+      const action=await bridge()?.confirmExistingDocument?.(existingRecord.number||num);
+      if(!action||action==='cancel')return false;
+      if(action==='new'){
         const newNumber=prompt('Save as New: enter a NEW document reference number.','');
         if(newNumber===null||!newNumber.trim())return false;
         const freshNumber=newNumber.trim();
@@ -130,8 +129,8 @@ export async function saveDocument(){
         }
         d.fieldValues.docno=freshNumber;
         savedDoc=doc(collection(db,"documents"));existingRecord=null;saveAsNew=true;
-      }else if(action!=='O'){
-        alert('Choose O, N, or C. No changes saved.');return false;
+      }else if(action!=='overwrite'){
+        return false;
       }
     }
     const finalNum=String(d.fieldValues.docno??'').trim();
